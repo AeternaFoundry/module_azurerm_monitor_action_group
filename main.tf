@@ -100,6 +100,16 @@ resource "azurerm_monitor_action_group" "monitor_action_groups" {
     }
   }
 
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
+
   dynamic "voice_receiver" {
     for_each = each.value.voice_receiver != null ? each.value.voice_receiver : []
     content {

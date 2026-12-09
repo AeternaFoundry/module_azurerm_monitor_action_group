@@ -56,6 +56,11 @@ Optional:
         - country_code (required)
         - name (required)
         - phone_number (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
     - voice_receiver (block):
         - country_code (required)
         - name (required)
@@ -133,6 +138,12 @@ EOT
       name         = string
       phone_number = string
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
     voice_receiver = optional(list(object({
       country_code = string
       name         = string
