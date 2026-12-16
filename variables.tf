@@ -203,6 +203,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.monitor_action_groups : (
+        v.location == null || ((length(trimspace(v.location)) > 0) || (contains(["global"], v.location)))
+      )
+    ])
+    error_message = "any of: must not be empty; must be one of: \"global\""
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.monitor_action_groups : (
         length(v.short_name) >= 1 && length(v.short_name) <= 12
       )
     ])
@@ -327,6 +335,14 @@ EOT
       )
     ])
     error_message = "must not be empty"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.monitor_action_groups : (
+        v.automation_runbook_receiver == null || alltrue([for item in v.automation_runbook_receiver : (can(regex("^(/[^/]+/[^/]+)+$", item.automation_account_id)))])
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
   }
   validation {
     condition = alltrue([
@@ -464,6 +480,6 @@ EOT
     ])
     error_message = "[from tags.Validate: invalid when len(value) > 50]"
   }
-  # Note: 17 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 14 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
